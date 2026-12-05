@@ -81,7 +81,7 @@ Direktlink: `?v=fwz`.
 - Neuen Schlüssel erzeugen: Im Editor `schluesselErneuern` ausführen. Der neue Link steht im Ausführungsprotokoll; alte Links (Home-Bildschirm, ältere Mails) funktionieren danach nicht mehr.
 
 ## Sicherheit
-- Funktionen ohne Unterstrich am Ende kann jeder Besucher der Web-App direkt aufrufen (`google.script.run`). Darum enden alle Funktionen für die App auf `_` und laufen nur über `api()` mit Schlüssel. Funktionen für den Editor (`linkOhneBanner`, `schluesselErneuern`, `testeKI`, `einrichten`) prüfen zuerst, ob du selbst sie ausführst. Neue Funktionen bitte nach derselben Regel anlegen.
+- Funktionen ohne Unterstrich am Ende kann jeder Besucher der Web-App direkt aufrufen (`google.script.run`). Darum enden alle Funktionen für die App auf `_` und laufen nur über `api()` mit Schlüssel. Funktionen für den Editor (`linkOhneBanner`, `schluesselErneuern`, `testeKI`, `einrichten`) prüfen zuerst, ob du selbst sie ausführst. Neue Funktionen bitte nach derselben Regel anlegen. `scripts/check.mjs` prüft das bei jedem Pull Request: Eine Funktion ohne `_`, die nicht in der Liste `OEFFENTLICH` steht, lässt die Prüfung scheitern.
 - Gemini: In der kostenlosen Stufe darf Google Eingaben zur Verbesserung seiner Dienste nutzen und von Menschen prüfen lassen. Für diese Daten deshalb in Google AI Studio die Abrechnung für das Projekt des `GEMINI_API_KEY` aktivieren (bezahlte Stufe).
 - `CLASPRC_JSON` ist ein dauerhafter Zugang zu deinem Google-Konto. Wer auf `main` schreiben darf, kann darüber Code einspielen, der als du läuft. Keine weiteren Mitarbeiter ins Repository holen. Falls der Zugang je nach außen gerät: unter https://myaccount.google.com/permissions den Zugriff von clasp entfernen und neu anmelden.
 

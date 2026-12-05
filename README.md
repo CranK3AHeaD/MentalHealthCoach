@@ -33,7 +33,8 @@ Einrichtung, Tabellenblätter, Direktlinks und die automatische Bereitstellung s
 | `index.html` | leitet die alte Adresse zur Hülle weiter |
 | `sw.js` | räumt auf Geräten mit der früheren App den alten Zwischenspeicher ab |
 | `.github/workflows/pages.yml` | veröffentlicht Hülle, Weiterleitung und Symbole auf GitHub Pages |
-| `.github/workflows/apps-script.yml` | stellt `apps-script/` nach jedem Merge per clasp bereit |
+| `.github/workflows/apps-script.yml` | stellt `apps-script/` nach jedem Merge per clasp bereit, nach bestandener Prüfung |
+| `scripts/check.mjs`, `.github/workflows/pruefen.yml` | Prüfung bei jedem Pull Request: Syntax, doppelte Funktionen, `_`-Regel für `api()`, keine Schlüssel im Repository |
 | `leistung/`, `.github/workflows/leistung.yml` | Leistungsmessung mit Testdaten und Lighthouse CI als Grenze bei jedem Pull Request ([`leistung/LEISTUNG.md`](leistung/LEISTUNG.md)) |
 
 Persönliche Daten (Datenübernahme-Dateien, Schlüssel) liegen nie im Repository.

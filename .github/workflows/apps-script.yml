@@ -48,6 +48,10 @@ jobs:
         with:
           node-version: 20
 
+      - name: Syntax, Sicherheitsregel und Schlüssel prüfen
+        if: steps.pruefen.outputs.bereit == 'ja'
+        run: node scripts/check.mjs
+
       - name: Anmeldung und Projekt einrichten
         if: steps.pruefen.outputs.bereit == 'ja'
         env:
